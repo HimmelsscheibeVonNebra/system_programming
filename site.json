@@ -1,5 +1,11 @@
 {
   "id": "linux-kernel-lab",
+  "giscus": {
+    "repo": "HimmelsscheibeVonNebra/linux-kernel-lab",
+    "repoId": "R_kgDOV5rPVg",
+    "category": "Announcements",
+    "categoryId": "DIC_kwDOV5rPVs4DNjVB"
+  },
   "site": "Linux Lab",
   "langs": [
     "ko"

@@ -90,6 +90,26 @@ const one = (v) => {                // a single-language string, the site's firs
 };
 const LOGO = site.logo || "&gt;_";
 
+function projectDiscussion(config) {
+  if (!config) return "";
+  const { repo, repoId, category, categoryId } = config;
+  if (![repo, repoId, category, categoryId].every((v) => typeof v === "string" && v.trim())) {
+    fail("site.json giscus: repo, repoId, category and categoryId are required");
+    return "";
+  }
+  return `
+  <section class="notes" id="discussion" aria-labelledby="discussion-title">
+    <h2 id="discussion-title">${bothText("Project discussion", "프로젝트 토론")}</h2>
+    <p><a href="https://github.com/${escAttr(repo)}/discussions">${bothText("Open GitHub Discussions", "GitHub에서 토론 보기")}</a></p>
+    <script src="https://giscus.app/client.js"
+            data-repo="${escAttr(repo)}" data-repo-id="${escAttr(repoId)}"
+            data-category="${escAttr(category)}" data-category-id="${escAttr(categoryId)}"
+            data-mapping="specific" data-term="Project discussion" data-strict="1"
+            data-theme="preferred_color_scheme" data-lang="${escAttr(LANGS[0])}" data-loading="lazy"
+            crossorigin="anonymous" async></script>
+  </section>`;
+}
+
 // ---------------------------------------------------------------- machine profiles
 
 const machineBase = site.machine || {};
@@ -816,7 +836,7 @@ ${sources.join("\n")}
       <div class="lead">${bothHtml(T(site.lead, "site.json lead"))}</div>
       <div class="hero-actions">
         <a class="btn primary" href="#chapters">${bothText("Browse the chapters", "목차 보기")}</a>
-${site.playground ? `        <a class="btn" href="playground.html">${bothText("Open the playground", "자유 실습 열기")}</a>\n` : ""}      </div>
+${site.playground ? `        <a class="btn" href="playground.html">${bothText("Open the playground", "자유 실습 열기")}</a>\n` : ""}${site.giscus ? `        <a class="btn" href="#discussion">${bothText("Discussion", "토론")}</a>\n` : ""}      </div>
       <p class="hero-stats">${both(stats)}</p>
     </div>
     <div class="hero-term" aria-hidden="true">
@@ -869,7 +889,7 @@ ${site.playground ? `      <article class="chapter-card special">
         <p class="ch-sum">${site.playground.lead ? both(site.playground.lead) : ""}</p>
       </article>` : ""}
     </div>
-  </main>`,
+  </main>${projectDiscussion(site.giscus)}`,
     }),
   );
 
